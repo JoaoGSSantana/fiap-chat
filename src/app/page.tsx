@@ -1,103 +1,126 @@
-import Image from "next/image";
+"use client";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { FormEvent, useMemo, useState } from "react";
+import { Bounce, toast, ToastContainer } from "react-toastify";
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const [name, setName] = useState<string>("");
+  const [password, setPassword] = useState<string>("");
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
+  const router = useRouter();
+
+  const isDisableLogin = useMemo(() => !name && !password, [name, password]);
+
+  const onSubmitForm = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    try {
+      const res = await fetch("/api/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ name, password }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.message || "Algo deu errado na autenticação");
+      }
+
+      router.push("/persons");
+      console.log("Login bem-sucedido:", data);
+    } catch (error) {
+      console.error(error);
+
+      toast.error(`Erro ao autenticar usuário`, {
+        position: "bottom-center",
+        autoClose: 5000,
+        hideProgressBar: true,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        progress: undefined,
+        theme: "colored",
+        transition: Bounce,
+      });
+    }
+  };
+
+  return (
+    <main className="flex flex-1 flex-col h-screen w-screen items-center justify-center bg-background-900">
+      <div className="flex flex-1 flex-col max-h-[45vh] w-[80vw] items-center justify-between gap-3 bg-background-800 rounded-xl p-6">
+        <p className="font-sans font-bold text-3xl text-font-900">Fiap chat</p>
+        <form
+          noValidate
+          className="flex flex-1 flex-col h-full w-full gap-3 items-center justify-center"
+          onSubmit={onSubmitForm}
+        >
+          <div className="flex flex-1 flex-col gap-2 w-full p-3">
+            <label
+              className="font-sans text-lg text-font-900 bg-background-800 ml-4"
+              htmlFor="username"
+            >
+              Digite um nome de usuário
+            </label>
+            <input
+              id="username"
+              className="font-sans text-lg text-font-900 bg-background-900 border-font-900 border-[1px] rounded-3xl p-2 pl-6 w-full"
+              type="text"
+              placeholder="Usuário"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
             />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+          </div>
+
+          <div className="flex flex-1 flex-col gap-2 w-full p-3">
+            <label
+              className="font-sans text-lg text-font-900 bg-background-800 ml-4"
+              htmlFor="password"
+            >
+              Digite uma senha
+            </label>
+            <input
+              id="password"
+              className="font-sans text-lg text-font-900 bg-background-900 border-font-900 border-[1px] rounded-3xl p-2 pl-6 w-full"
+              type="password"
+              placeholder="Senha"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+          </div>
+
+          <div className="flex flex-row max-h-12 max-w-4/6 mx-auto items-center justify-between gap-8 p-12">
+            <Link
+              className="text-md text-font-900 font-sans hover:text-white"
+              href="/register"
+            >
+              Não possui uma conta ? Clique aqui e cadastre-se
+            </Link>
+            <button
+              disabled={isDisableLogin}
+              className="min-h-11 w-32 font-sans bg-font-900 rounded-xl hover:opacity-80 text-white disabled:opacity-45 disabled:bg-background-900"
+            >
+              Entrar
+            </button>
+          </div>
+        </form>
+      </div>
+      <ToastContainer
+        position="bottom-center"
+        autoClose={5000}
+        hideProgressBar
+        newestOnTop={false}
+        closeOnClick
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+        theme="colored"
+        transition={Bounce}
+      />
+    </main>
   );
 }
