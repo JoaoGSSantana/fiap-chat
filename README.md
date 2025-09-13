@@ -1,36 +1,92 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FIAP Chat
 
-## Getting Started
+Este projeto foi desenvolvido durante a **pós-graduação da FIAP** com o objetivo de **aprimorar os conceitos de BFF (Backend for Frontend), SSR (Server-Side Rendering), CSR (Client-Side Rendering) e comunicação em tempo real via Socket.io** utilizando **Next.js**.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 🔗 Dependência de Backend
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+O frontend deste repositório depende de um backend disponibilizado pela FIAP, que pode ser encontrado no link abaixo:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+➡️ [chatapi - Backend FIAP](https://github.com/GabouKing/chatapi)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Certifique-se de clonar e rodar o backend antes de iniciar este projeto.
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## 🚀 Tecnologias Utilizadas
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Next.js 15** (com suporte a Turbopack)
+- **React 19**
+- **Socket.IO Client** para comunicação em tempo real
+- **TailwindCSS 4** para estilização
+- **Lucide React** para ícones
+- **React Toastify** para notificações
+- **TypeScript** para tipagem estática
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## 📦 Scripts Disponíveis
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+No diretório do projeto, você pode executar:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `npm run dev` → Roda o projeto em modo de desenvolvimento com Turbopack
+- `npm run build` → Cria a build de produção com Turbopack
+- `npm run start` → Inicia o servidor em modo de produção
+- `npm run lint` → Executa o ESLint para análise de código
+
+---
+
+## ⚙️ Pré-requisitos
+
+- **Node.js 20+**
+- **NPM ou Yarn**
+- Backend rodando localmente ([chatapi](https://github.com/GabouKing/chatapi))
+
+---
+
+## ▶️ Como rodar o projeto
+
+1. Clone este repositório e o backend:
+
+   ```bash
+   git clone https://github.com/GabouKing/chatapi
+   git clone https://github.com/JoaoGSSantana/fiap-chat
+   ```
+
+2. Instale as dependências:
+
+   ```bash
+   npm install
+   ```
+
+3. Inicie o backend (siga as instruções do [chatapi](https://github.com/GabouKing/chatapi)).
+
+4. Rode o frontend:
+
+   ```bash
+   npm run dev
+   ```
+
+5. Acesse no navegador:
+
+   ```
+   http://localhost:3000
+   ```
+
+---
+
+## 🎯 Objetivo
+
+Este projeto tem como finalidade **prática acadêmica** para compreender melhor:
+
+- Diferença entre SSR e CSR no Next.js
+- Implementação de um **BFF** no frontend
+- Comunicação em tempo real via **WebSockets (Socket.IO)**
+- Integração entre frontend e backend em um ambiente moderno
+
+---
+
+## 📚 Autor
+
+Projeto desenvolvido durante a **pós-graduação FIAP** como parte de práticas de aprendizado.
