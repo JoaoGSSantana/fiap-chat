@@ -30,6 +30,10 @@ export default function Home() {
         throw new Error(data.message || "Algo deu errado na autenticação");
       }
 
+      // Adiciona os cookies
+      document.cookie = `username=${data.name}; expires=Thu, 18 Dec 2029 12:00:00 UTC; path=/`;
+      document.cookie = `id=${data.id}; expires=Thu, 18 Dec 2029 12:00:00 UTC; path=/`;
+
       router.push("/persons");
       console.log("Login bem-sucedido:", data);
     } catch (error) {

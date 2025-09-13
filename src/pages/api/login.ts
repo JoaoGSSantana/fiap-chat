@@ -16,7 +16,7 @@ export default async function handler(
         body: JSON.stringify({ name, password }),
       });
 
-      const data = response.json();
+      const data = await response.json();
 
       if (response.ok) {
         return res.status(200).json(data);
